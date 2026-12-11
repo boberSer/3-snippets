@@ -1,0 +1,28 @@
+meta {
+  name: 13 User endpoint is read only
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/users/
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "username": "bruno-created-user"
+  }
+}
+
+tests {
+  test("user creation is not supported", function () {
+    expect(res.getStatus()).to.equal(405);
+  });
+}

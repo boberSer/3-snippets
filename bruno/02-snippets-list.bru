@@ -1,0 +1,25 @@
+meta {
+  name: 02 List snippets and check pagination
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/snippets/
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("list returns 200 and pagination fields", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body).to.have.property("count");
+    expect(body).to.have.property("results");
+    expect(body.results).to.be.an("array");
+  });
+}

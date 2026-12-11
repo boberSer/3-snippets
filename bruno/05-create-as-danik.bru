@@ -1,0 +1,48 @@
+meta {
+  name: 05 Create snippet as danik
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/snippets/
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: {{danikUser}}
+  password: {{danikPassword}}
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "Bruno demo snippet",
+    "code": "def greet(name):\n    return f'Hello, {name}!'",
+    "linenos": true,
+    "language": "python",
+    "style": "friendly"
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (body && body.id) {
+    bru.setVar("snippetId", body.id);
+  }
+}
+
+tests {
+  test("authenticated create returns 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("created snippet belongs to danik", function () {
+    expect(res.getBody().owner).to.equal("danik");
+  });
+}

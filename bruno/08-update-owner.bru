@@ -1,0 +1,38 @@
+meta {
+  name: 08 Owner updates snippet
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{baseUrl}}/snippets/{{snippetId}}/
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: {{danikUser}}
+  password: {{danikPassword}}
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "Bruno demo snippet updated",
+    "code": "def greet(name):\n    return 'Hi, ' + name",
+    "linenos": false,
+    "language": "python",
+    "style": "monokai"
+  }
+}
+
+tests {
+  test("owner update succeeds", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().title).to.equal("Bruno demo snippet updated");
+  });
+}

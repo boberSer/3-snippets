@@ -1,0 +1,26 @@
+meta {
+  name: 11 Owner deletes snippet
+  type: http
+  seq: 11
+}
+
+delete {
+  url: {{baseUrl}}/snippets/{{snippetId}}/
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: {{danikUser}}
+  password: {{danikPassword}}
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("owner delete returns 204", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}

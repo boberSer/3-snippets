@@ -1,0 +1,26 @@
+meta {
+  name: 10 Other user cannot delete snippet
+  type: http
+  seq: 10
+}
+
+delete {
+  url: {{baseUrl}}/snippets/{{snippetId}}/
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: {{ivanUser}}
+  password: {{ivanPassword}}
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("non-owner delete returns 403", function () {
+    expect(res.getStatus()).to.equal(403);
+  });
+}

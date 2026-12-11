@@ -1,0 +1,22 @@
+meta {
+  name: 06 Read created snippet
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/snippets/{{snippetId}}/
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("detail returns the created snippet", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().title).to.equal("Bruno demo snippet");
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: 12 Deleted snippet is not found
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/snippets/{{snippetId}}/
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("deleted snippet returns 404", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

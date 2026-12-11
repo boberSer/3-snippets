@@ -1,0 +1,22 @@
+meta {
+  name: 07 Get highlighted HTML
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/snippets/{{snippetId}}/highlight/
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: text/html
+}
+
+tests {
+  test("highlight returns HTML", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()).to.include("<html");
+  });
+}
